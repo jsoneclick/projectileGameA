@@ -335,8 +335,8 @@ function release() {
   }
 
   // Launch power
-  ball.vx = dx * 0.28;
-  ball.vy = dy * 0.28;
+  ball.vx = dx * 0.14;
+  ball.vy = dy * 0.14;
 ball.launched = true;
   shots++;
 
@@ -762,7 +762,7 @@ if (ball.active) {
 
   const shrink = Math.max(0.12, 1 - distance / 650);
   const visualRadius = ball.r * shrink;
-  const size = visualRadius * 2;
+  const size = visualRadius * 4;
 
   ctx.save();
 
