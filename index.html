@@ -831,11 +831,22 @@ function draw() {
   if (background.complete && background.naturalWidth > 0) {
     ctx.drawImage(background, 0, 0, W, H);
   }
+const shahed2 = new Image();
 
+shahed2.src = "shahed-2.png";
   // Shaheds
   for (const t of targets) {
-    drawShahed(t);
-  }
+  if (!shahed2.complete || !shahed2.naturalWidth) continue;
+
+  const height = t.s * 0.9;
+  const width = height * (shahed2.naturalWidth / shahed2.naturalHeight);
+
+  ctx.save();
+  ctx.translate(t.x + t.s / 2, t.y + t.s / 2);
+  ctx.rotate(Math.PI);
+  ctx.drawImage(shahed2, -width / 2, -height / 2, width, height);
+  ctx.restore();
+}
 
   // Explosions
   drawExplosions();
