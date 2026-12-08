@@ -581,105 +581,6 @@ if (ball.y + ball.r > ballGround) {
 
 
 // Draw Shahed
-function drawShahed(t) {
-  const s = t.s / 48;
-
-  ctx.save();
-
-  ctx.translate(
-    t.x + t.s / 2,
-    t.y + t.s / 2
-  );
-
-  ctx.rotate(Math.PI);
-
-  function poly(points, color) {
-    ctx.fillStyle = color;
-    ctx.beginPath();
-    ctx.moveTo(points[0][0] * s, points[0][1] * s);
-
-    for (let i = 1; i < points.length; i++) {
-      ctx.lineTo(points[i][0] * s, points[i][1] * s);
-    }
-
-    ctx.closePath();
-    ctx.fill();
-  }
-
-  // Dark outline
-  poly([
-    [-34,-15],[-24,-15],
-    [13,-3],[30,0],
-    [13,3],[-24,15],
-    [-34,15]
-  ], "#30343b");
-
-  // Upper wing
-  poly([
-    [-31,-13],[-22,-13],
-    [13,-2],[28,0],
-    [-5,-1],[-24,-7]
-  ], "#c9cbd5");
-
-  // Lower wing
-  poly([
-    [-31,13],[-22,13],
-    [13,2],[28,0],
-    [-5,1],[-24,7]
-  ], "#aeb4c2");
-
-  // Main wing
-  poly([
-    [-25,-11],[-19,-11],
-    [14,-2],[27,0],
-    [14,2],[-19,11],[-25,11]
-  ], "#e0e1e9");
-
-  // Purple wingtips
-  poly([
-    [-33,-15],[-23,-15],
-    [-20,-10],[-31,-10]
-  ], "#7770a8");
-
-  poly([
-    [-33,15],[-23,15],
-    [-20,10],[-31,10]
-  ], "#7770a8");
-
-  // Fuselage
-  poly([
-    [-36,-2],[-31,-3],
-    [20,-2],[29,-1],
-    [33,0],[29,1],
-    [20,2],[-31,3],[-36,2]
-  ], "#d9dce4");
-
-  // Highlights
-  poly([
-    [-27,-1],[-10,-1],
-    [23,-0.5],[28,0],
-    [-10,0],[-27,0]
-  ], "#ffffff");
-
-  // Engine
-  poly([
-    [-37,-4],[-32,-4],
-    [-32,4],[-37,4]
-  ], "#41434b");
-
-  // Small details
-  ctx.fillStyle = "#777b87";
-  ctx.fillRect(-29*s,-7*s,3*s,3*s);
-  ctx.fillRect(-29*s,4*s,3*s,3*s);
-
-  // Propeller
-  ctx.fillStyle = "#292c35";
-  ctx.fillRect(-40*s,-5*s,2*s,10*s);
-  ctx.fillRect(-43*s,-2*s,5*s,4*s);
-
-  ctx.restore();
-}
-
 
 // Draw explosions and particles
 function drawExplosions() {
@@ -833,7 +734,7 @@ function draw() {
   }
 const shahed2 = new Image();
 
-shahed2.src = "shahed-2.png";
+shahed2.src = "https://raw.githubusercontent.com/jsoneclick/projectileGameA/refs/heads/main/shahed-2.png";
   // Shaheds
   for (const t of targets) {
   if (!shahed2.complete || !shahed2.naturalWidth) continue;
