@@ -580,8 +580,6 @@ if (ball.y + ball.r > ballGround) {
 }
 
 
-// Draw Shahed
-
 // Draw explosions and particles
 function drawExplosions() {
 
@@ -744,7 +742,6 @@ shahed2.src = "https://raw.githubusercontent.com/jsoneclick/projectileGameA/refs
 
   ctx.save();
   ctx.translate(t.x + t.s / 2, t.y + t.s / 2);
-  ctx.rotate(Math.PI);
   ctx.drawImage(shahed2, -width / 2, -height / 2, width, height);
   ctx.restore();
 }
