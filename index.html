@@ -177,7 +177,11 @@ const anchor = { x: 95, y: 575 };
 // Background image
 const background = new Image();
 background.src = "https://raw.githubusercontent.com/jsoneclick/projectileGameA/refs/heads/main/background.png";
+const shahed2 = new Image();
+shahed2.src = "https://raw.githubusercontent.com/jsoneclick/projectileGameA/refs/heads/main/shahed-2.png";
 
+const projectileImg = new Image();
+projectileImg.src = "https://raw.githubusercontent.com/jsoneclick/projectileGameA/refs/heads/main/as3.png";
 // High-resolution canvas without CSS scaling
 const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
@@ -730,9 +734,7 @@ function draw() {
   if (background.complete && background.naturalWidth > 0) {
     ctx.drawImage(background, 0, 0, W, H);
   }
-const shahed2 = new Image();
 
-shahed2.src = "https://raw.githubusercontent.com/jsoneclick/projectileGameA/refs/heads/main/shahed-2.png";
   // Shaheds
   for (const t of targets) {
   if (!shahed2.complete || !shahed2.naturalWidth) continue;
@@ -750,20 +752,37 @@ shahed2.src = "https://raw.githubusercontent.com/jsoneclick/projectileGameA/refs
   drawExplosions();
 
 
-  // Projectile
-const projectileImg = new Image();
-projectileImg.src = "https://raw.githubusercontent.com/jsoneclick/projectileGameA/refs/heads/main/as3.png";
-  
-if (projectileImg.complete && projectileImg.naturalWidth) {
+
+// Projectile
+if (ball.active) {
+  const distance = Math.hypot(
+    ball.x - ball.startX,
+    ball.y - ball.startY
+  );
+
+  const shrink = Math.max(0.12, 1 - distance / 650);
+  const visualRadius = ball.r * shrink;
   const size = visualRadius * 2;
 
-  ctx.drawImage(
-    projectileImg,
-    ball.x - size / 2,
-    ball.y - size / 2,
-    size,
-    size
-  );
+  ctx.save();
+
+  ctx.shadowColor = "#722d17";
+  ctx.shadowBlur = 12 * shrink;
+
+  if (projectileImg.complete && projectileImg.naturalWidth > 0) {
+    const aspect = projectileImg.naturalWidth / projectileImg.naturalHeight;
+    const width = size * aspect;
+
+    ctx.drawImage(
+      projectileImg,
+      ball.x - width / 2,
+      ball.y - size / 2,
+      width,
+      size
+    );
+  }
+
+  ctx.restore();
 }
 
 
