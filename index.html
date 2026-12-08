@@ -751,41 +751,19 @@ shahed2.src = "https://raw.githubusercontent.com/jsoneclick/projectileGameA/refs
 
 
   // Projectile
+const projectileImg = new Image();
+projectileImg.src = "https://raw.githubusercontent.com/jsoneclick/projectileGameA/refs/heads/main/as3.png";
+  
+if (projectileImg.complete && projectileImg.naturalWidth) {
+  const size = visualRadius * 2;
 
-if (ball.active) {
-  ctx.save();
-
-  const distance = Math.hypot(
-    ball.x - ball.startX,
-    ball.y - ball.startY
+  ctx.drawImage(
+    projectileImg,
+    ball.x - size / 2,
+    ball.y - size / 2,
+    size,
+    size
   );
-
-  const shrink = Math.max(0.12, 1 - distance / 650);
-  const visualRadius = ball.r * shrink;
-
-  ctx.shadowColor = "#722d17";
-  ctx.shadowBlur = 12 * shrink;
-
-  const grad = ctx.createRadialGradient(
-    ball.x - visualRadius * 0.4,
-    ball.y - visualRadius * 0.45,
-    visualRadius * 0.1,
-    ball.x,
-    ball.y,
-    visualRadius
-  );
-
-  grad.addColorStop(0, "#ffe4a1");
-  grad.addColorStop(0.5, "#f28a4c");
-  grad.addColorStop(1, "#a52e22");
-
-  ctx.fillStyle = grad;
-
-  ctx.beginPath();
-  ctx.arc(ball.x, ball.y, visualRadius, 0, Math.PI * 2);
-  ctx.fill();
-
-  ctx.restore();
 }
 
 
